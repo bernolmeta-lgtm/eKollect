@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eKollect Congo</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; background: #f4f7f9; color: #333; }
+  h1,h2,h3 { text-align: center; margin: 10px 0; }
+  button, select, input { font-size: 16px; padding: 8px 12px; margin: 5px 0; border-radius: 6px; border: 1px solid #ccc; }
+  button { background-color: #2e8b57; color: white; border: none; cursor: pointer; transition: 0.3s; }
+  button:hover { background-color: #246b45; }
+  input, select { width: 100%; box-sizing: border-box; }
+  .section { display: flex; justify-content: space-around; flex-wrap: wrap; margin: 15px 0; }
+  .card { background: white; border-radius: 10px; padding: 15px; margin: 10px; flex: 1 1 120px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+  .language-switcher { text-align:center; margin:20px 0; }
+  @media(max-width:600px){ .section{flex-direction:column; align-items:center;} .card{width:80%;} }
+  /* Table Stats */
+  table { width: 100%; border-collapse: collapse; margin-top: 20px; max-width: 600px; margin-left:auto; margin-right:auto; }
+  th, td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+  th { background-color: #2e8b57; color: white; }
+  tr:nth-child(even) { background-color: #f2f2f2; }
+  /* Logo rond */
+  .logo-container { text-align:center; margin-bottom:20px; }
+  .logo-container img { width:100px; height:100px; border-radius:50%; object-fit:cover; }
+</style>
+</head>
+<body>
+
+<!-- Logo -->
+<div class="logo-container">
+  <img src="https://via.placeholder.com/100" alt="EcoCollect Logo">
+</div>
+
+<h1 id="appTitle">eKollect Congo</h1>
+<h2 id="appSubtitle">Pour une ville propre et responsable</h2>
+
+<div style="text-align:center;">
+  <button id="btnLocation">📍 Utilisez ma position</button>
+</div>
+
+<!-- Formulaire signalement -->
+ 
+<div style="max-width:400px; margin:10px auto;">
+  <input id="location" placeholder="Av. Cegra B">
+  <input id="description" placeholder="Plastique">
+
+  <!-- Type de déchets -->
+   <label for="wasteType">Type de déchets:</label>
+  <select id="wasteType">
+    <option value="plastics">Plastiques</option>
+    <option value="household">Ordures ménagères</option>
+    <option value="electronic">Déchets électroniques</option>
+  </select>
+
+  <!-- Upload photo -->
+<label for="photoUpload">Ajouter une photo (optionnel):</label>
+  <input type="file" id="photoUpload" accept="image/*">
+
+  <button id="submitBtn" style="width:100%;">Signaler</button>
+</div>
+
+<h3 id="statsTitle">📊 Statistiques</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th id="sec1">Centre</th>
+      <th id="sec2">Nord</th>
+      <th id="sec3">Sud</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td id="w1">Plastiques</td>
+      <td id="w2">Ordures ménagères</td>
+      <td id="w3">Déchets électroniques</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="language-switcher">
+  <label for="languageSwitcher">Choisir la langue:</label>
+  <select id="languageSwitcher">
+    <option value="fr">Français</option>
+    <option value="ln">Lingala</option>
+    <option value="ktu">Kikongo</option>
+  </select>
+</div>
+
+<script>
+const translations = {
+  fr: {
+    title:"eKollect Congo",
+    subtitle:"Pour une ville propre et responsable",
+    locate:"📍 Utilisez ma position",
+    location:"Av. Cegra B",
+    description:"Plastique",
+    report:"Signaler",
+    stats:"📊 Statistiques",
+    centre:"Centre",
+    north:"Nord",
+    south:"Sud",
+    plastics:"Plastiques",
+    household:"Ordures ménagères",
+    electronic:"Déchets électroniques"
+  },
+  ln: {
+    title:"eKollect Congo",
+    subtitle:"Tosala mboka peto",
+    locate:"📍 Salela esika nazali",
+    location:"Esika",
+    description:"Ndimbola",
+    report:"Tinda",
+    stats:"📊 Mitango",
+    centre:"Katí",
+    north:"Nɔrdi",
+    south:"Sudi",
+    plastics:"Plastiki",
+    household:"Bosoto ya ndako",
+    electronic:"Ba appareil ya eleketriki"
+  },
+  ktu: {
+    title:"eKollect Congo",
+    subtitle:"Tobongisa bwala na beto",
+    locate:"📍 Sadila kisika kele",
+    location:"Kisika",
+    description:"Ndimbola",
+    report:"Tinda",
+    stats:"📊 Mitangu",
+    centre:"Centre",
+    north:"Nord",
+    south:"Sud",
+    plastics:"Plastiki",
+    household:"Bima ya ndaku",
+    electronic:"Bima ya elektroni"
+  }
+};
+
+// CHANGE LANGUAGE
+function changeLanguage() {
+  const lang = document.getElementById("languageSwitcher").value;
+  const t = translations[lang];
+  if(!t) return;
+
+  document.getElementById("appTitle").innerText = t.title;
+  document.getElementById("appSubtitle").innerText = t.subtitle;
+  document.getElementById("btnLocation").innerText = t.locate;
+  document.getElementById("submitBtn").innerText = t.report;
+  document.getElementById("statsTitle").innerText = t.stats;
+
+  // Placeholders only if input is empty
+  const locationInput = document.getElementById("location");
+  const descriptionInput = document.getElementById("description");
+  if(!locationInput.value) locationInput.placeholder = t.location;
+  if(!descriptionInput.value) descriptionInput.placeholder = t.description;
+
+  // Table headers
+  document.getElementById("sec1").innerText = t.centre;
+  document.getElementById("sec2").innerText = t.north;
+  document.getElementById("sec3").innerText = t.south;
+
+  // Table body
+  document.getElementById("w1").innerText = t.plastics;
+  document.getElementById("w2").innerText = t.household;
+  document.getElementById("w3").innerText = t.electronic;
+}
+
+// GEOLOCATION
+document.getElementById("btnLocation").addEventListener("click", function(){
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(
+      position => {
+        const {latitude, longitude} = position.coords;
+        document.getElementById("location").value = `Lat: ${latitude.toFixed(5)}, Lon: ${longitude.toFixed(5)}`;
+      },
+      error => alert("Impossible de récupérer la géolocalisation : " + error.message)
+    );
+  }else{
+    alert("Géolocalisation non supportée par votre navigateur.");
+  }
+});
+
+// INIT
+document.addEventListener("DOMContentLoaded", function(){
+  document.getElementById("languageSwitcher").addEventListener("change", changeLanguage);
+  changeLanguage(); // langue par défaut
+});
+</script>
+
+</body>
+
+<footer class="footer">
+  <div class="footer-content">
+    <span class="brand">eKollect Congo</span>
+    <span class="dev">Developed by Lulian Meta</span>
+    <span class="copy">© 2026<span id="year"></span> Tous droits réservés</span>
+  </div>
+</footer>
+
+</body>
+</html>

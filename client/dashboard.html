@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Admin</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<footer class="footer">
+  <div class="footer-content">
+    <span class="brand">EcoCollect Congo</span>
+    <span class="dev">Developed by Lulian Meta</span>
+    <span class="copy">© <span id="year"></span> Tous droits réservés</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+<body>
+<h1>🏛️ Dashboard Municipal (Admin)</h1>
+<div class="stats">
+  <div>Total: <span id="total"></span></div>
+  <div>En attente: <span id="pending"></span></div>
+  <div>Collectés: <span id="collected"></span></div>
+</div>
+<canvas id="chart"></canvas>
+<ul id="reportsList"></ul>
+<script src="dashboard.js"></script>
+</body>
+</html>
